@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afsa R — Computer Science Engineer</title>
+<meta name="description" content="Portfolio of Afsa R, CSE undergraduate — ML for financial security, RF metamaterial research, and full-stack development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0F14;
+    --panel:#12171D;
+    --panel-2:#161D24;
+    --border: rgba(231,236,242,0.08);
+    --text:#E7ECF2;
+    --muted:#8B96A3;
+    --amber:#E8A33D;
+    --cyan:#4FB8C8;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --maxw: 1080px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--amber); color:#0B0F14; }
+
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,15,20,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    font-family:var(--font-mono); font-weight:600; font-size:15px;
+    letter-spacing:0.04em; color:var(--text);
+  }
+  .logo span{ color:var(--amber); }
+  nav.links{
+    display:flex; gap:28px; overflow-x:auto; scrollbar-width:none;
+  }
+  nav.links::-webkit-scrollbar{ display:none; }
+  nav.links a{
+    font-family:var(--font-mono); font-size:13px; color:var(--muted);
+    white-space:nowrap; transition:color .2s ease;
+  }
+  nav.links a:hover{ color:var(--amber); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 64px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:13px; color:var(--cyan);
+    letter-spacing:0.08em; text-transform:uppercase; margin:0 0 18px;
+  }
+  h1{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(34px, 5vw, 56px); line-height:1.08;
+    margin:0 0 20px; letter-spacing:-0.01em;
+  }
+  h1 em{ font-style:normal; color:var(--amber); }
+  .hero p.lede{
+    color:var(--muted); font-size:17px; max-width:520px; margin:0 0 28px;
+  }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--font-mono); font-size:13px; padding:11px 20px;
+    border-radius:6px; border:1px solid var(--border); transition:all .2s ease;
+  }
+  .btn-primary{ background:var(--amber); color:#0B0F14; border-color:var(--amber); }
+  .btn-primary:hover{ background:#f0b35a; }
+  .btn-ghost{ color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); }
+
+  .hero-graph-wrap{ position:relative; }
+  svg.hero-graph{ width:100%; height:auto; }
+  .edge-muted{ stroke:rgba(139,150,163,0.35); stroke-width:1.5; fill:none; }
+  .edge-flow{
+    stroke:var(--amber); stroke-width:2; fill:none;
+    stroke-dasharray:6 6; animation:flow 2.4s linear infinite;
+  }
+  @keyframes flow{ to{ stroke-dashoffset:-24; } }
+  .node{ fill:var(--cyan); }
+  .node-flag{ fill:var(--amber); }
+  .node-ring{
+    fill:none; stroke:var(--amber); stroke-width:1.5; opacity:0.7;
+    animation:pulse-ring 2.4s ease-out infinite; transform-origin:300px 260px;
+  }
+  @keyframes pulse-ring{ 0%{ r:9; opacity:0.8; } 100%{ r:30; opacity:0; } }
+  .flag-label{
+    fill:var(--amber); font-family:var(--font-mono); font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .edge-flow, .node-ring{ animation:none; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:64px 0; border-top:1px solid var(--border); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:36px; }
+  .section-head .tag{
+    font-family:var(--font-mono); font-size:12px; color:var(--amber);
+    letter-spacing:0.08em; text-transform:uppercase;
+  }
+  h2{
+    font-family:var(--font-display); font-size:26px; font-weight:600; margin:0;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start; }
+  .about-grid p{ color:var(--muted); font-size:16px; max-width:560px; }
+  .stat-list{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .stat{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:18px;
+  }
+  .stat .num{ font-family:var(--font-mono); font-size:22px; color:var(--amber); display:block; }
+  .stat .label{ font-size:12.5px; color:var(--muted); }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+  .skill-group h3{
+    font-family:var(--font-mono); font-size:13px; color:var(--cyan);
+    text-transform:uppercase; letter-spacing:0.06em; margin:0 0 14px;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    font-family:var(--font-mono); font-size:13px; padding:7px 14px;
+    border:1px solid var(--border); border-radius:20px; color:var(--text);
+    background:var(--panel);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-list{ display:flex; flex-direction:column; gap:18px; }
+  .project{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:28px; display:grid; grid-template-columns:1fr auto; gap:20px; align-items:start;
+  }
+  .project-main h3{ font-family:var(--font-display); font-size:20px; margin:0 0 8px; }
+  .project-meta{
+    display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;
+  }
+  .badge{
+    font-family:var(--font-mono); font-size:11px; padding:4px 10px; border-radius:20px;
+    text-transform:uppercase; letter-spacing:0.04em;
+  }
+  .badge-amber{ color:var(--amber); border:1px solid var(--amber); }
+  .badge-cyan{ color:var(--cyan); border:1px solid var(--cyan); }
+  .project-main p{ color:var(--muted); margin:0; max-width:600px; font-size:15px; }
+  .project-link{
+    font-family:var(--font-mono); font-size:13px; color:var(--text);
+    border:1px solid var(--border); padding:9px 16px; border-radius:6px;
+    white-space:nowrap; align-self:start; transition:all .2s ease;
+  }
+  .project-link:hover{ border-color:var(--amber); color:var(--amber); }
+  .placeholder-note{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--cyan); margin-top:10px;
+    display:block;
+  }
+
+  /* ---------- HACKATHONS ---------- */
+  .hack-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+  .hack-list li{
+    display:grid; grid-template-columns:90px 1fr auto; gap:16px; align-items:center;
+    background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px 20px;
+  }
+  .hack-list .hyear{ font-family:var(--font-mono); color:var(--muted); font-size:13px; }
+  .hack-list .hname{ font-weight:500; }
+  .hack-list .hresult{ font-family:var(--font-mono); font-size:12.5px; color:var(--amber); }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:28px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .edu-card .school{ font-family:var(--font-display); font-size:19px; margin:0 0 4px; }
+  .edu-card .dept{ color:var(--muted); font-size:14.5px; }
+  .edu-card .cgpa{ text-align:right; }
+  .edu-card .cgpa .num{ font-family:var(--font-mono); font-size:28px; color:var(--amber); }
+  .edu-card .cgpa .label{ font-size:12px; color:var(--muted); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ padding:64px 0 48px; }
+  .contact-inner{ text-align:center; }
+  .contact-inner h2{ margin-bottom:14px; }
+  .contact-inner p{ color:var(--muted); margin:0 0 28px; }
+  .contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:48px; }
+  .copyright{
+    text-align:center; font-family:var(--font-mono); font-size:12px; color:var(--muted);
+  }
+
+  @media (max-width: 760px){
+    .hero{ grid-template-columns:1fr; padding-top:56px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .skill-groups{ grid-template-columns:1fr; }
+    .project{ grid-template-columns:1fr; }
+    .project-link{ justify-self:start; }
+    .hack-list li{ grid-template-columns:1fr; text-align:left; }
+    .edu-card{ flex-direction:column; }
+    .edu-card .cgpa{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <div class="logo">AFSA <span>R</span></div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#hackathons">Hackathons</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div>
+      <p class="eyebrow">Computer Science &amp; Engineering · 3rd Year</p>
+      <h1>Tracing the <em>layers</em><br>others miss.</h1>
+      <p class="lede">I build systems that catch what's hidden — from money-laundering
+      patterns in bank transactions to absorption behavior in terahertz signals.
+      Currently studying CSE at Rajalakshmi Institute of Technology.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">View Work</a>
+        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-graph-wrap">
+      <svg class="hero-graph" viewBox="0 0 600 400" aria-hidden="true">
+        <line x1="180" y1="120" x2="420" y2="100" class="edge-muted"/>
+        <line x1="420" y1="100" x2="520" y2="280" class="edge-muted"/>
+        <line x1="180" y1="120" x2="260" y2="60" class="edge-muted"/>
+        <line x1="80" y1="300" x2="180" y2="120" class="edge-flow"/>
+        <line x1="180" y1="120" x2="300" y2="260" class="edge-flow"/>
+        <line x1="300" y1="260" x2="80" y2="300" class="edge-flow"/>
+        <circle cx="80" cy="300" r="6" class="node"/>
+        <circle cx="180" cy="120" r="6" class="node"/>
+        <circle cx="420" cy="100" r="6" class="node"/>
+        <circle cx="520" cy="280" r="6" class="node"/>
+        <circle cx="260" cy="60" r="6" class="node"/>
+        <circle cx="300" cy="260" r="16" class="node-ring"/>
+        <circle cx="300" cy="260" r="9" class="node-flag"/>
+        <text x="300" y="296" text-anchor="middle" class="flag-label">flagged</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head"><span class="tag">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <p>I'm a third-year Computer Science Engineering student at Rajalakshmi
+      Institute of Technology. My work sits between security and signal —
+      I've built a machine-learning system that flags layering in bank
+      transactions (copyright-registered), contributed to research on
+      terahertz metamaterial absorbers, and built a department mapping
+      project. I work mainly in Java, Python, Go, and React, with Firebase
+      for the backend.</p>
+      <div class="stat-list">
+        <div class="stat"><span class="num">8.88</span><span class="label">CGPA</span></div>
+        <div class="stat"><span class="num">3rd</span><span class="label">Year, CSE</span></div>
+        <div class="stat"><span class="num">1</span><span class="label">Copyright Registered</span></div>
+        <div class="stat"><span class="num">2</span><span class="label">Hackathons</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head"><span class="tag">02</span><h2>Skills</h2></div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="chip-row">
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+          <span class="chip">C</span>
+          <span class="chip">Go</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Web &amp; Tools</h3>
+        <div class="chip-row">
+          <span class="chip">React</span>
+          <span class="chip">Firebase</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-head"><span class="tag">03</span><h2>Selected Work</h2></div>
+    <div class="project-list">
+
+      <div class="project">
+        <div class="project-main">
+          <h3>DARK FUND</h3>
+          <div class="project-meta">
+            <span class="badge badge-amber">Copyright Registered</span>
+            <span class="badge badge-cyan">Machine Learning</span>
+          </div>
+          <p>An anomaly-detection system that flags <strong>layering</strong> —
+          the practice of moving money through multiple transactions to
+          obscure its origin. Built around an Isolation Forest model trained
+          to separate normal transaction behavior from suspicious patterns.</p>
+        </div>
+        <a class="project-link" href="https://github.com/afsa-r/DARK-FUNDS" target="_blank" rel="noopener">View Repository ↗</a>
+      </div>
+
+      <div class="project">
+        <div class="project-main">
+          <h3>Department Map</h3>
+          <div class="project-meta">
+            <span class="badge badge-cyan">Navigation</span>
+          </div>
+          <p>A digital mapping project built to make navigating department
+          layouts simpler.
+          <span class="placeholder-note">↳ Placeholder copy — replace with what the map actually does, the tech stack you used, and a repo/demo link.</span></p>
+        </div>
+        <a class="project-link" href="#" target="_blank" rel="noopener">Add Link ↗</a>
+      </div>
+
+      <div class="project">
+        <div class="project-main">
+          <h3>THz Metamaterial Absorber</h3>
+          <div class="project-meta">
+            <span class="badge badge-amber">Research Paper</span>
+            <span class="badge badge-cyan">RF / Photonics</span>
+          </div>
+          <p>Design and analysis of a terahertz-band metamaterial absorber,
+          developed as part of a research paper exploring absorption
+          behavior across the THz spectrum.</p>
+        </div>
+        <a class="project-link" href="https://github.com/afsa-r/METAMATERIAL-ABSORBER-DESIGN" target="_blank" rel="noopener">View Repository ↗</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HACKATHONS -->
+  <section id="hackathons">
+    <div class="section-head"><span class="tag">04</span><h2>Hackathons</h2></div>
+    <ul class="hack-list">
+      <li>
+        <span class="hyear">RIT</span>
+        <span class="hname">Gamify Hackathon</span>
+        <span class="hresult">3rd Place</span>
+      </li>
+      <li>
+        <span class="hyear">Microsoft</span>
+        <span class="hname">Triwizardathon</span>
+        <span class="hresult">Participant</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head"><span class="tag">05</span><h2>Education</h2></div>
+    <div class="edu-card">
+      <div>
+        <p class="school">Rajalakshmi Institute of Technology</p>
+        <p class="dept">B.E. Computer Science &amp; Engineering — 3rd Year</p>
+      </div>
+      <div class="cgpa">
+        <span class="num">8.88</span>
+        <span class="label">CGPA</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap contact-inner">
+    <h2>Let's talk</h2>
+    <p>Open to internships, collaborations, and interesting problems.</p>
+    <div class="contact-links">
+      <a class="btn btn-ghost" href="mailto:rafsa6879@gmail.com">Email</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/afsa-r-8b172732b" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/afsa-r" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="copyright">© 2026 Afsa R. Built with care.</p>
+  </div>
+</footer>
+
+</body>
+</html>
